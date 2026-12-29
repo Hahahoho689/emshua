@@ -9,9 +9,7 @@ const supabaseClient = window.supabase.createClient(
   'https://cdpxiwajrfefkvwrkqil.supabase.co',
   'sb_publishable_R_4rXquXn_dhUGdK3BNeQw_tubkkk1A'
 );
-  supabaseClient.auth.getSession().then(({data,error})=>{
-  alert(error ? error.message : 'Supabase OK');
-});
+  
 </script>
 </body>
 </html>
