@@ -12,6 +12,21 @@ const supabaseClient = window.supabase.createClient(
   supabaseClient.auth.getSession().then(({data,error})=>{
   console.log(error ? error.message : !!data.session);
 });
+ async function testLogin() {
+  const email = prompt('Email');
+  if (!email) return;
+  const password = prompt('Password');
+  if (!password) return;
+
+  const { error } = await supabaseClient.auth
+    .signInWithPassword({ email, password });
+
+  alert(error ? error.message : 'Login OK');
+}
+const testButton = document.createElement('button');
+testButton.textContent = 'Test Login';
+testButton.onclick = testLogin;
+document.querySelector('header').appendChild(testButton); 
 </script>
 </body>
 </html>
