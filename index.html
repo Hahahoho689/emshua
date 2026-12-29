@@ -27,6 +27,24 @@ const testButton = document.createElement('button');
 testButton.textContent = 'Test Login';
 testButton.onclick = testLogin;
 document.querySelector('header').appendChild(testButton); 
+supabaseClient.auth.onAuthStateChange((event) => {
+  if (event === 'PASSWORD_RECOVERY') {
+    const form = document.createElement('form');
+    form.innerHTML = `
+      <input type="password" id="newPassword"
+        placeholder="输入新密码" minlength="12" required>
+      <button type="submit">保存新密码</button>
+    `;
+    document.getElementById('main').prepend(form);
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const password = form.querySelector('input').value;
+      const { error } = await supabaseClient.auth.updateUser({ password });
+      alert(error ? error.message : '密码修改成功');
+      if (!error) form.remove();
+    };
+  }
+});
 </script>
 </body>
 </html>
