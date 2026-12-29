@@ -1,54 +1,146 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#09070e"><meta name="description" content="EMSHUA — plataforma social y live, prototipo V1.0">
-  <link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="styles.css">
-  <title>EMSHUA — V1.0</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EMSHUA</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090610;color:white;font-family:Arial,sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 16px;border-bottom:1px solid #392345}
+.logo{font-size:28px;font-weight:900;letter-spacing:4px;background:linear-gradient(90deg,#ff42bb,#9860ff);background-clip:text;-webkit-text-fill-color:transparent}
+select,button{background:#21152e;color:white;border:1px solid #59356e;padding:12px;border-radius:12px;font-size:14px}
+main{padding:16px;max-width:850px;margin:auto}
+.hero{padding:25px;border:1px solid #694080;border-radius:24px;background:linear-gradient(135deg,#30133e,#151020)}
+h1{font-size:30px}
+p{color:#c3b4cf;line-height:1.6}
+.primary{background:linear-gradient(90deg,#ed28ac,#8051ff);border:0;font-weight:bold}
+nav{display:flex;gap:8px;overflow:auto;padding:20px 0}
+nav button{white-space:nowrap}
+.card{background:#191121;border:1px solid #392345;border-radius:18px;padding:20px;margin:12px 0}
+.metric{font-size:30px;font-weight:bold}
+.tag{color:#ff70ce;font-size:12px;letter-spacing:2px}
+.page{display:none}
+.page.active{display:block}
+footer{text-align:center;color:#9685a5;padding:24px;font-size:12px}
+</style>
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
-      <a class="brand" href="#" aria-label="EMSHUA inicio">EMSHUA<span>●</span></a>
-      <div class="top-actions"><span class="pill">18+ · DEMO</span><select id="language" aria-label="Language"><option value="es">Español</option><option value="en">English</option><option value="de">Deutsch</option><option value="nl">Nederlands</option><option value="ar">العربية</option><option value="zh">简体中文</option></select></div>
-    </header>
-    <div class="layout">
-      <aside class="sidebar">
-        <p class="side-label" data-i18n="workspace">WORKSPACE</p>
-        <button class="nav active" data-page="home">⌂ <span data-i18n="home">Inicio</span></button>
-        <button class="nav" data-page="discover">⌕ <span data-i18n="discover">Descubrir</span></button>
-        <button class="nav" data-page="creator">◈ <span data-i18n="creator">Creator Studio</span></button>
-        <button class="nav" data-page="wallet">▣ <span data-i18n="wallet">Monedero</span></button>
-        <p class="side-label">ADMIN</p>
-        <button class="nav" data-page="admin">▦ <span data-i18n="dashboard">Panel general</span></button>
-        <button class="nav" data-page="safety">⬡ <span data-i18n="safety">Seguridad</span></button>
-        <button class="nav" data-page="settings">⚙ <span data-i18n="settings">Configuración</span></button>
-        <div class="sidebar-note"><b>EMSHUA V1.0</b><small>Responsive web prototype</small></div>
-      </aside>
-      <main id="main" class="main">
-        <section class="page active" id="home">
-          <div class="hero">
-            <div><p class="eyebrow">LIVE · DISCOVER · CONNECT</p><h1 data-i18n="heroTitle">Bienvenido a <em>EMSHUA</em></h1><p data-i18n="heroSub">Descubre creadores y experiencias en directo.</p><div class="hero-buttons"><button class="primary" data-go="discover" data-i18n="explore">Explorar ahora</button><button class="ghost" data-go="creator" data-i18n="apply">Solicitar ser creador</button></div></div>
-            <div class="hero-orb"><div class="orb-inner">E</div></div>
-          </div>
-          <div class="section-head"><div><p class="eyebrow">EMSHUA LIVE</p><h2 data-i18n="featured">Creadores destacados</h2></div><span class="muted" data-i18n="demoData">Datos de demostración</span></div>
-          <div class="cards">
-            <article class="creator-card"><div class="cover cover-one"><span class="live-tag">● LIVE DEMO</span><div class="avatar">A</div></div><div class="card-body"><b>Creator Aurora</b><span>Perfil de ejemplo · 18+</span><button class="small-btn" data-go="discover" data-i18n="viewProfile">Ver perfil</button></div></article>
-            <article class="creator-card"><div class="cover cover-two"><span class="live-tag">● LIVE DEMO</span><div class="avatar">M</div></div><div class="card-body"><b>Creator Maya</b><span>Perfil de ejemplo · 18+</span><button class="small-btn" data-go="discover" data-i18n="viewProfile">Ver perfil</button></div></article>
-            <article class="creator-card"><div class="cover cover-three"><span class="live-tag">● LIVE DEMO</span><div class="avatar">L</div></div><div class="card-body"><b>Creator Luna</b><span>Perfil de ejemplo · 18+</span><button class="small-btn" data-go="discover" data-i18n="viewProfile">Ver perfil</button></div></article>
-          </div>
-          <div class="notice"><b data-i18n="prototype">Prototipo, no plataforma operativa</b><span data-i18n="prototypeDesc">No hay cuentas reales, retransmisión, cobros ni verificación de identidad conectados.</span></div>
-        </section>
-        <section class="page" id="discover"><div class="page-heading"><p class="eyebrow">EXPLORE</p><h1 data-i18n="discover">Descubrir</h1><p data-i18n="discoverDesc">Explora perfiles de ejemplo. El contenido real requiere revisión y autorización.</p></div><div class="filter-row"><button class="filter selected">Recomendados</button><button class="filter">Nuevos</button><button class="filter">Populares</button></div><div class="empty-state"><div class="empty-icon">✧</div><h3 data-i18n="comingSoon">Catálogo en preparación</h3><p data-i18n="comingSoonDesc">Los perfiles reales aparecerán cuando se conecte el sistema de registro y revisión.</p></div></section>
-        <section class="page" id="creator"><div class="page-heading"><p class="eyebrow">CREATOR STUDIO</p><h1 data-i18n="creator">Creator Studio</h1><p data-i18n="creatorDesc">Herramientas de ejemplo para creadores aprobados.</p></div><div class="stats-grid"><div class="stat"><span>Ingresos de ejemplo</span><b>€2,450.00</b></div><div class="stat"><span>Seguidores de ejemplo</span><b>5,680</b></div><div class="stat"><span>Directos de ejemplo</span><b>28</b></div></div><div class="panel"><h3 data-i18n="applyTitle">Solicitud de creador</h3><p data-i18n="applyDesc">La solicitud real deberá incluir verificación de edad e identidad, consentimiento documentado y revisión humana antes de activar funciones.</p><button class="primary" id="applyBtn" data-i18n="startApplication">Iniciar solicitud (demo)</button><p id="applyStatus" class="muted"></p></div></section>
-        <section class="page" id="wallet"><div class="page-heading"><p class="eyebrow">WALLET · EUR</p><h1 data-i18n="wallet">Monedero</h1><p data-i18n="walletDesc">Interfaz visual; no se realizan pagos.</p></div><div class="balance"><span>Saldo de demostración</span><b>€0.00</b><small>EUR · Moneda única de la plataforma</small></div><div class="panel"><h3 data-i18n="topUp">Recargar saldo</h3><div class="amounts"><button>€10</button><button>€20</button><button>€50</button><button>€100</button></div><p class="muted" data-i18n="paymentsNote">Antes de activar pagos, hay que contratar un proveedor que acepte expresamente el sector y configurar cumplimiento, impuestos, reembolsos y prevención de fraude.</p></div></section>
-        <section class="page" id="admin"><div class="page-heading"><p class="eyebrow">ADMIN CONTROL</p><h1 data-i18n="dashboard">Panel general</h1><p data-i18n="adminDesc">Panel ilustrativo para el equipo administrador.</p></div><div class="stats-grid"><div class="stat"><span>Usuarios (demo)</span><b>1,280</b></div><div class="stat"><span>Creadores (demo)</span><b>86</b></div><div class="stat"><span>Solicitudes pendientes</span><b>12</b></div><div class="stat"><span>Directos de ejemplo</span><b>24</b></div></div><div class="panel"><h3>Revisión de creadores</h3><div class="review-row"><div><b>Solicitud #DEMO-001</b><small>Edad, identidad y consentimiento: pendientes</small></div><span class="status">Pendiente</span></div><button class="ghost" id="reviewBtn">Ver flujo de revisión</button><p id="reviewStatus" class="muted"></p></div></section>
-        <section class="page" id="safety"><div class="page-heading"><p class="eyebrow">TRUST & SAFETY</p><h1 data-i18n="safety">Seguridad</h1><p>Controles previstos para un servicio 18+ sujeto a la legislación aplicable.</p></div><div class="safety-grid"><div class="panel"><h3>Verificación 18+</h3><p>Proveedor especializado, comprobación robusta y minimización de datos.</p></div><div class="panel"><h3>Consentimiento</h3><p>Autorizaciones verificables de cada persona participante y gestión de retiradas.</p></div><div class="panel"><h3>Moderación</h3><p>Reportes, revisión humana, bloqueo, preservación segura de evidencias y apelaciones.</p></div><div class="panel"><h3>Privacidad</h3><p>RGPD: base jurídica, retención limitada, derechos de usuarios y controles de acceso.</p></div></div></section>
-        <section class="page" id="settings"><div class="page-heading"><p class="eyebrow">SYSTEM CONTROL</p><h1 data-i18n="settings">Configuración</h1><p>Preferencias previstas para EMSHUA V1.0.</p></div><div class="panel settings-list"><label>Idioma de interfaz<select id="settingsLang"><option value="es">Español</option><option value="en">English</option><option value="de">Deutsch</option><option value="nl">Nederlands</option><option value="ar">العربية</option><option value="zh">简体中文</option></select></label><label>Moneda de la plataforma<select disabled><option>EUR (€) — única moneda</option></select></label><label>Reparto de ingresos<select id="split"><option value="70/30">Creador 70% · Plataforma 30%</option><option value="80/20">Creador 80% · Plataforma 20%</option><option value="60/40">Creador 60% · Plataforma 40%</option></select></label><div class="setting-row"><div><b>Diseño RTL árabe</b><small>Dirección de interfaz de derecha a izquierda</small></div><span class="status good">Previsto</span></div><div class="setting-row"><div><b>Autenticación multifactor admin</b><small>Obligatoria en producción</small></div><span class="status good">Requerida</span></div><button class="primary" id="saveSettings">Guardar preferencias locales</button><p id="saveStatus" class="muted"></p></div></section>
-      </main>
-    </div>
-    <nav class="mobile-nav"><button data-page="home">⌂<span>Inicio</span></button><button data-page="discover">⌕<span>Explorar</span></button><button data-page="creator">◈<span>Creator</span></button><button data-page="wallet">▣<span>Wallet</span></button><button data-page="admin">▦<span>Admin</span></button></nav>
-    <footer>© EMSHUA · V1.0 prototype <span>EUR (€) · 18+</span></footer>
-  </div>
-  <script src="app.js"></script>
-</body></html>
+<header>
+<div class="logo">EMSHUA</div>
+<select id="lang" onchange="translate()">
+<option value="es">Español</option>
+<option value="en">English</option>
+<option value="de">Deutsch</option>
+<option value="nl">Nederlands</option>
+<option value="ar">العربية</option>
+<option value="zh">中文</option>
+</select>
+</header>
+<main>
+<div class="hero">
+<div class="tag">LIVE · CONNECT · DISCOVER</div>
+<h1 id="welcome"></h1>
+<p id="intro"></p>
+<button class="primary" onclick="show('discover')" id="explore"></button>
+</div>
+<nav>
+<button onclick="show('home')" id="b0"></button>
+<button onclick="show('discover')" id="b1"></button>
+<button onclick="show('creator')" id="b2"></button>
+<button onclick="show('wallet')" id="b3"></button>
+<button onclick="show('admin')" id="b4"></button>
+</nav>
+<div class="page active" id="home">
+<div class="card">
+<div class="tag">EMSHUA V1.0</div>
+<h2 id="homeTitle"></h2>
+<p id="demo"></p>
+</div>
+<div class="card">
+<div id="currency"></div>
+<div class="metric">EUR €</div>
+</div>
+</div>
+<div class="page" id="discover">
+<h2 id="discoverTitle"></h2>
+<div class="card">
+<div class="tag">DEMO</div>
+<h2>Creator Aurora</h2>
+<p>Music · Lifestyle</p>
+</div>
+<div class="card">
+<div class="tag">DEMO</div>
+<h2>Creator Maya</h2>
+<p>Art · Community</p>
+</div>
+<div class="card">
+<div class="tag">DEMO</div>
+<h2>Creator Luna</h2>
+<p>Travel · Culture</p>
+</div>
+</div>
+<div class="page" id="creator">
+<h2>Creator Studio</h2>
+<div class="card">
+<p id="earnings"></p>
+<div class="metric">€2,450</div>
+</div>
+<div class="card">
+<p id="creatorShare"></p>
+<div class="metric">70%</div>
+<p id="platformShare"></p>
+<div class="metric">30%</div>
+</div>
+</div>
+<div class="page" id="wallet">
+<h2 id="walletTitle"></h2>
+<div class="card">
+<div class="metric">€0.00</div>
+<p id="payment"></p>
+</div>
+</div>
+<div class="page" id="admin">
+<h2 id="adminTitle"></h2>
+<div class="card">
+<h3 id="users"></h3>
+<p>DEMO · 0</p>
+</div>
+<div class="card">
+<h3 id="security"></h3>
+<p>18+ · GDPR · Moderation</p>
+</div>
+<div class="card">
+<h3 id="finance"></h3>
+<p>EUR · 70/30 · DEMO</p>
+</div>
+</div>
+</main>
+<footer>EMSHUA © 2026 · DEMO · EUR</footer>
+<script>
+const data={
+es:["Bienvenido a EMSHUA","Descubre creadores y comunidades en directo.","Explorar ahora","Inicio","Descubrir","Creadores","Monedero","Admin","Panel principal","Demostración sin cuentas ni emisiones reales.","Moneda","Descubrir creadores","Ingresos de ejemplo","Creador","Plataforma","Monedero","Pagos desactivados","Administración","Usuarios","Seguridad","Finanzas"],
+en:["Welcome to EMSHUA","Discover creators and live communities.","Explore now","Home","Discover","Creators","Wallet","Admin","Dashboard","Demo without real accounts or streams.","Currency","Discover creators","Sample earnings","Creator","Platform","Wallet","Payments disabled","Administration","Users","Safety","Finance"],
+zh:["欢迎来到 EMSHUA","发现主播，探索直播社区。","立即探索","首页","发现","主播中心","钱包","管理后台","平台首页","演示版本，尚未连接真实账户和直播。","平台货币","发现主播","演示收入","主播分成","平台分成","我的钱包","真实支付尚未开通","管理后台","用户管理","安全中心","财务管理"],
+de:["Willkommen bei EMSHUA","Entdecke Creator und Communities.","Entdecken","Start","Entdecken","Creator","Wallet","Admin","Übersicht","Demo ohne echte Konten oder Streams.","Währung","Creator entdecken","Beispieleinnahmen","Creator","Plattform","Wallet","Zahlungen deaktiviert","Verwaltung","Nutzer","Sicherheit","Finanzen"],
+nl:["Welkom bij EMSHUA","Ontdek creators en communities.","Ontdek nu","Home","Ontdekken","Creators","Wallet","Beheer","Overzicht","Demo zonder echte accounts of streams.","Valuta","Ontdek creators","Voorbeeldinkomsten","Creator","Platform","Wallet","Betalingen uitgeschakeld","Beheer","Gebruikers","Veiligheid","Financiën"],
+ar:["مرحباً بك في EMSHUA","اكتشف المبدعين والمجتمعات.","اكتشف الآن","الرئيسية","اكتشف","المبدعون","المحفظة","الإدارة","لوحة التحكم","نسخة تجريبية بدون حسابات أو بث حقيقي.","العملة","اكتشف المبدعين","أرباح تجريبية","المبدع","المنصة","المحفظة","المدفوعات معطلة","الإدارة","المستخدمون","الأمان","المالية"]
+};
+const ids=["welcome","intro","explore","b0","b1","b2","b3","b4","homeTitle","demo","currency","discoverTitle","earnings","creatorShare","platformShare","walletTitle","payment","adminTitle","users","security","finance"];
+function translate(){
+const l=document.getElementById("lang").value;
+document.documentElement.lang=l;
+document.documentElement.dir=l==="ar"?"rtl":"ltr";
+ids.forEach((id,i)=>{
+document.getElementById(id).textContent=data[l][i];
+});
+}
+function show(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+}
+translate();
+</script>
+</body>
+</html>
